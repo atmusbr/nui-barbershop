@@ -288,22 +288,48 @@ onMounted(() => {
       >
         <div class="opacity-50">
           <div
-            :class="['absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40', theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle']"
+            :class="[
+              'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
           />
           <div
-            :class="['absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20', theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle']"
+            :class="[
+              'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
           />
           <Logo
-            :class="['absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
           />
           <div
-            :class="['absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40', theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle']"
+            :class="[
+              'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
           />
           <Logo
-            :class="['absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]', theme.grayscale ? 'text-white opacity-50' : 'text-main']"
+            :class="[
+              'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
+              theme.grayscale ? 'text-white opacity-50' : 'text-main',
+            ]"
           />
           <div
-            :class="['absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20', theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle']"
+            :class="[
+              'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
           />
         </div>
       </div>
@@ -318,7 +344,12 @@ onMounted(() => {
           <button
             v-if="store.creation"
             v-tooltip="'Importar'"
-            :class="['rounded-md p-4 transition-colors font-medium', theme.grayscale ? 'bg-white text-from hover:bg-neutral-300' : 'bg-main text-mainText hover:bg-mainHover']"
+            :class="[
+              'rounded-md p-4 transition-colors font-medium',
+              theme.grayscale
+                ? 'bg-white text-from hover:bg-neutral-300'
+                : 'bg-main text-mainText hover:bg-mainHover',
+            ]"
             @click="toggleImport(true)"
           >
             <component
@@ -334,7 +365,10 @@ onMounted(() => {
             Cancelar
           </button>
           <button
-            :class="['w-40 rounded-md p-4 transition-all font-medium text-accept-letter bg-accept-background hover:bg-accept-backgroundHover disabled:hover:bg-accept-background disabled:cursor-not-allowed disabled:opacity-50', { 'col-span-2': store.creation }]"
+            :class="[
+              'w-40 rounded-md p-4 transition-all font-medium text-accept-letter bg-accept-background hover:bg-accept-backgroundHover disabled:hover:bg-accept-background disabled:cursor-not-allowed disabled:opacity-50',
+              { 'col-span-2': store.creation },
+            ]"
             @click="store.save"
           >
             Salvar
@@ -342,7 +376,12 @@ onMounted(() => {
           <button
             v-if="store.creation"
             v-tooltip="'Exportar'"
-            :class="['rounded-md p-4 transition-all font-medium', theme.grayscale ? 'bg-white text-from hover:bg-neutral-300' : 'bg-main text-mainText hover:bg-mainHover']"
+            :class="[
+              'rounded-md p-4 transition-all font-medium',
+              theme.grayscale
+                ? 'bg-white text-from hover:bg-neutral-300'
+                : 'bg-main text-mainText hover:bg-mainHover',
+            ]"
             @click="toggleExport(true)"
           >
             <component
@@ -364,7 +403,12 @@ onMounted(() => {
             <Transition name="fade-right">
               <component
                 :is="Component"
-                :class="['absolute top-1/2 -translate-y-1/2 left-0 w-full max-h-full flex flex-col items-stretch gap-6 overflow-hidden overflow-y-auto pr-4', theme.grayscale ? 'scrollbar-custom-grayscale' : 'scrollbar-custom']"
+                :class="[
+                  'absolute top-1/2 -translate-y-1/2 left-0 w-full max-h-full flex flex-col items-stretch gap-6 overflow-hidden overflow-y-auto pr-4',
+                  theme.grayscale
+                    ? 'scrollbar-custom-grayscale'
+                    : 'scrollbar-custom',
+                ]"
               />
             </Transition>
           </router-view>
@@ -446,8 +490,10 @@ onMounted(() => {
           {{
             formatNumber(
               0 |
-                (purchaseMode === "Import" ? store.importData : store.exportData)
-                  .Price,
+                (purchaseMode === "Import"
+                  ? store.importData
+                  : store.exportData
+                ).Price,
             )
           }}</span
         >
@@ -508,7 +554,10 @@ onMounted(() => {
           >
             <component
               :is="copied ? CircleCheck : Copy"
-              :class="['size-5 transition-colors', copied ? 'text-green-500' : 'text-white/50 hover:text-white']"
+              :class="[
+                'size-5 transition-colors',
+                copied ? 'text-green-500' : 'text-white/50 hover:text-white',
+              ]"
             />
           </button>
         </div>

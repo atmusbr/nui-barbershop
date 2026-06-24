@@ -30,7 +30,12 @@ const select = (i) => {
       <button
         v-for="(color, i) in colors"
         :key="i"
-        :class="['relative aspect-square rounded-md ring-1 flex items-center justify-center transition', component?.selected === i ? 'ring-white/50' : 'ring-white/20 hover:ring-white/50']"
+        :class="[
+          'relative aspect-square rounded-md ring-1 flex items-center justify-center transition',
+          component?.selected === i
+            ? 'ring-white/50'
+            : 'ring-white/20 hover:ring-white/50',
+        ]"
         :style="{ backgroundColor: color }"
         @click="select(i)"
       >

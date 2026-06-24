@@ -105,7 +105,10 @@ const stopHold = () => {
     </div>
     <div class="flex items-stretch bg-from/50 rounded-md h-14">
       <button
-        :class="['w-12 flex items-center justify-center transition-opacity disabled:opacity-50 disabled:pointer-events-none', theme.grayscale ? 'text-white' : 'text-main']"
+        :class="[
+          'w-12 flex items-center justify-center transition-opacity disabled:opacity-50 disabled:pointer-events-none',
+          theme.grayscale ? 'text-white' : 'text-main',
+        ]"
         :disabled="component.selected <= component.min"
         @mousedown="startHold('down')"
       >
@@ -132,7 +135,10 @@ const stopHold = () => {
         <Female class="size-5" />
       </div>
       <button
-        :class="['w-12 flex items-center justify-center transition-opacity disabled:opacity-50 disabled:pointer-events-none', theme.grayscale ? 'text-white' : 'text-main']"
+        :class="[
+          'w-12 flex items-center justify-center transition-opacity disabled:opacity-50 disabled:pointer-events-none',
+          theme.grayscale ? 'text-white' : 'text-main',
+        ]"
         :disabled="component.selected >= component.max"
         @mousedown="startHold('up')"
       >

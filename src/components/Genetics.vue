@@ -78,7 +78,10 @@ const stopHold = () => {
     <div class="flex flex-col gap-2 bg-from/50 rounded-md h-40 p-2">
       <div class="relative flex-1 overflow-hidden">
         <button
-          :class="['absolute top-1/2 left-0 -translate-y-1/2 p-1 flex items-center justify-center', theme.grayscale ? 'text-white' : 'text-main']"
+          :class="[
+            'absolute top-1/2 left-0 -translate-y-1/2 p-1 flex items-center justify-center',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]"
           @mousedown="startHold('down')"
           @mouseup="stopHold"
           @mouseleave="stopHold"
@@ -90,7 +93,10 @@ const stopHold = () => {
           class="size-full object-contain object-center rounded opacity-90 pointer-events-none"
         />
         <button
-          :class="['absolute top-1/2 right-0 -translate-y-1/2 p-1 flex items-center justify-center', theme.grayscale ? 'text-white' : 'text-main']"
+          :class="[
+            'absolute top-1/2 right-0 -translate-y-1/2 p-1 flex items-center justify-center',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]"
           @mousedown="startHold('up')"
           @mouseup="stopHold"
           @mouseleave="stopHold"

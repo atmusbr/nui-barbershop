@@ -73,7 +73,9 @@ if (import.meta.env.DEV && isBrowser()) {
 
   window.fetch = async (input, init) => {
     const url = typeof input === "string" ? input : (input?.url ?? "");
-    const match = /^https?:\/\/(?:barbershop|vrp|nui-fallback)\/(.+)$/.exec(url);
+    const match = /^https?:\/\/(?:barbershop|vrp|nui-fallback)\/(.+)$/.exec(
+      url,
+    );
     if (!match) return realFetch(input, init);
 
     const method = match[1];
@@ -111,7 +113,8 @@ if (import.meta.env.DEV && isBrowser()) {
   else document.addEventListener("DOMContentLoaded", applyAssets);
 
   // 4) Helpers para testar pelo console (window.nui).
-  const send = (Action, Payload) => window.postMessage({ Action, Payload }, "*");
+  const send = (Action, Payload) =>
+    window.postMessage({ Action, Payload }, "*");
 
   const openPayload = (creation = true) => ({
     Creation: creation,

@@ -62,7 +62,10 @@ watch(
               <div class="flex items-center gap-4">
                 <component
                   :is="icon"
-                  :class="['size-5 min-w-max', theme.grayscale ? 'text-white/50' : 'text-main']"
+                  :class="[
+                    'size-5 min-w-max',
+                    theme.grayscale ? 'text-white/50' : 'text-main',
+                  ]"
                 />
                 <p class="font-extrabold text-lg">{{ title }}</p>
               </div>
@@ -74,7 +77,12 @@ watch(
             <slot />
             <div class="w-full flex flex-col items-center text-center mt-8">
               <button
-                :class="['rounded-lg py-3 px-16 flex items-center gap-2 transition-colors', theme.grayscale ? 'bg-white text-from hover:bg-neutral-300 disabled:bg-white/50 disabled:hover:bg-white/50' : 'bg-main hover:bg-mainHover text-mainText disabled:bg-main/50 disabled:hover:bg-main/50 disabled:text-mainText/50']"
+                :class="[
+                  'rounded-lg py-3 px-16 flex items-center gap-2 transition-colors',
+                  theme.grayscale
+                    ? 'bg-white text-from hover:bg-neutral-300 disabled:bg-white/50 disabled:hover:bg-white/50'
+                    : 'bg-main hover:bg-mainHover text-mainText disabled:bg-main/50 disabled:hover:bg-main/50 disabled:text-mainText/50',
+                ]"
                 :disabled="loading"
                 @click="confirm"
               >

@@ -28,7 +28,10 @@ defineExpose({
 
 <template>
   <Field
-    :class="['relative transition', theme.grayscale ? 'focus-within:ring-white' : 'focus-within:ring-main']"
+    :class="[
+      'relative transition',
+      theme.grayscale ? 'focus-within:ring-white' : 'focus-within:ring-main',
+    ]"
   >
     <label
       class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none"

@@ -80,14 +80,23 @@ watch([pressed, elementX], () => {
 <template>
   <div
     ref="scrubber"
-    :class="['relative w-full h-1.5 rounded select-none', { 'cursor-pointer': !disabled }]"
+    :class="[
+      'relative w-full h-1.5 rounded select-none',
+      { 'cursor-pointer': !disabled },
+    ]"
     @mousedown="pressed = true"
   >
     <div
-      :class="['relative rounded-full h-full w-full', theme.grayscale ? 'bg-white/20' : 'bg-main/20']"
+      :class="[
+        'relative rounded-full h-full w-full',
+        theme.grayscale ? 'bg-white/20' : 'bg-main/20',
+      ]"
     >
       <div
-        :class="['absolute top-0 h-full rounded-full', theme.grayscale ? 'bg-white' : 'bg-main']"
+        :class="[
+          'absolute top-0 h-full rounded-full',
+          theme.grayscale ? 'bg-white' : 'bg-main',
+        ]"
         :style="{
           left: centered ? (percent >= 50 ? '50%' : `${percent}%`) : '0',
           width: centered
@@ -99,7 +108,10 @@ watch([pressed, elementX], () => {
       />
       <button
         ref="target"
-        :class="['absolute top-1/2 -translate-y-1/2 -translate-x-1/2 size-4 rounded', theme.grayscale ? 'bg-white' : 'bg-main']"
+        :class="[
+          'absolute top-1/2 -translate-y-1/2 -translate-x-1/2 size-4 rounded',
+          theme.grayscale ? 'bg-white' : 'bg-main',
+        ]"
         :style="{ left: `${percent}%` }"
       />
     </div>
