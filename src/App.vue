@@ -34,7 +34,7 @@ import Genetics from "@icons/Genetics.vue";
 import Hair from "@icons/Hair.vue";
 import Import from "@icons/Import.vue";
 import Lipstick from "@icons/Lipstick.vue";
-import Logo from "@icons/Logo.vue";
+import Scribble from "@icons/Scribble.vue";
 import Makeup from "@icons/Makeup.vue";
 import Money from "@icons/Money.vue";
 import Nose from "@icons/Nose.vue";
@@ -303,7 +303,7 @@ onMounted(() => {
                 : 'bg-shadow-circle',
             ]"
           />
-          <Logo
+          <Scribble
             :class="[
               'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
               theme.grayscale ? 'text-white' : 'text-main',
@@ -317,7 +317,7 @@ onMounted(() => {
                 : 'bg-shadow-circle',
             ]"
           />
-          <Logo
+          <Scribble
             :class="[
               'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
               theme.grayscale ? 'text-white opacity-50' : 'text-main',
