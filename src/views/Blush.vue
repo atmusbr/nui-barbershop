@@ -5,6 +5,7 @@ import { useSettingsStore } from "@stores/settings";
 
 // Componentes
 import Item from "@components/Item.vue";
+import VisualItem from "@components/VisualItem.vue";
 import Colors from "@components/Colors.vue";
 
 const store = useSettingsStore();
@@ -21,7 +22,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <Item :index="24" />
+    <VisualItem :index="24" />
     <Item :index="25" />
     <Colors :index="26" makeup />
   </div>

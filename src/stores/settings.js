@@ -26,6 +26,7 @@ export const useSettingsStore = defineStore("settings", () => {
     },
     {
       title: "Cor dos Olhos",
+      visualKey: "eyes",
       selected: -1,
       min: -1,
       max: 31,
@@ -74,6 +75,7 @@ export const useSettingsStore = defineStore("settings", () => {
     },
     {
       title: "Cabelo",
+      visualKey: "hair",
       selected: 0,
       min: 0,
       max: 30,
@@ -84,6 +86,7 @@ export const useSettingsStore = defineStore("settings", () => {
     { title: "Reflexo do Cabelo", selected: 0 },
     {
       title: "Maquiagem",
+      visualKey: "makeup",
       selected: -1,
       min: -1,
       max: 74,
@@ -111,6 +114,7 @@ export const useSettingsStore = defineStore("settings", () => {
     },
     {
       title: "Batom",
+      visualKey: "lipstick",
       selected: -1,
       min: -1,
       max: 9,
@@ -131,6 +135,7 @@ export const useSettingsStore = defineStore("settings", () => {
     { title: "Cor da Batom", selected: 0 },
     {
       title: "Sobrancelhas",
+      visualKey: "eyebrows",
       selected: 0,
       min: 0,
       max: 33,
@@ -151,6 +156,7 @@ export const useSettingsStore = defineStore("settings", () => {
     { title: "Cor das Sobrancelhas", selected: 0 },
     {
       title: "Barba",
+      visualKey: "beard",
       selected: -1,
       min: -1,
       max: 28,
@@ -171,6 +177,7 @@ export const useSettingsStore = defineStore("settings", () => {
     { title: "Cor da Barba", selected: 0 },
     {
       title: "Blush",
+      visualKey: "blush",
       selected: -1,
       min: -1,
       max: 6,
@@ -343,6 +350,7 @@ export const useSettingsStore = defineStore("settings", () => {
     },
     {
       title: "Pelo Corporal",
+      visualKey: "bodyHair",
       selected: -1,
       min: -1,
       max: 16,

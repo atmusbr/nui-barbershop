@@ -234,6 +234,16 @@ useNuiEvent("Open", async (payload) => {
   store.current = Current;
   const hairComponent = store.components[9];
   if (hairComponent && "max" in hairComponent) hairComponent.max = MaxHair;
+  const visualImages = payload.Images ?? Config?.Images ?? {};
+  const visualImageBase = payload.ImageBase ?? Config?.ImageBase ?? {};
+  for (const component of store.components) {
+    if (!component.visualKey) continue;
+    component.images = visualImages[component.visualKey] ?? null;
+    component.imageBase =
+      typeof visualImageBase === "string"
+        ? `${visualImageBase.replace(/\/$/, "")}/${component.visualKey}`
+        : (visualImageBase[component.visualKey] ?? null);
+  }
   store.isRouterReady = false;
   store.display = true;
   await nextTick();
@@ -396,7 +406,7 @@ onMounted(() => {
     <Transition name="fade-right">
       <div
         v-if="store.display"
-        class="absolute top-1/2 -translate-y-1/2 right-16 py-16 z-50 w-96 h-full"
+        class="absolute top-1/2 -translate-y-1/2 right-16 py-16 z-50 w-[28rem] h-full"
       >
         <div class="h-full relative">
           <router-view v-slot="{ Component }">
