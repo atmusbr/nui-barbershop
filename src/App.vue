@@ -297,12 +297,24 @@ onMounted(() => {
         class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
       >
         <div class="opacity-50">
+          <Scribble
+            :class="[
+              'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+          />
           <div
             :class="[
               'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
               theme.grayscale
                 ? 'bg-shadow-circle-grayscale'
                 : 'bg-shadow-circle',
+            ]"
+          />
+          <Scribble
+            :class="[
+              'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
+              theme.grayscale ? 'text-white opacity-50' : 'text-main',
             ]"
           />
           <div
@@ -313,49 +325,47 @@ onMounted(() => {
                 : 'bg-shadow-circle',
             ]"
           />
-          <Scribble
-            :class="[
-              'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
-          <Scribble
-            :class="[
-              'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
         </div>
       </div>
     </Transition>
 
-    <Transition name="fade-down">
+    <Transition name="fade-left">
       <div
         v-if="store.display"
-        class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+        class="absolute top-1/2 -translate-y-1/2 left-[8.5rem] pt-16 pb-10 z-50 w-[28rem] h-full flex flex-col"
       >
-        <div class="relative flex items-center gap-4">
+        <div class="min-h-0 flex-1 flex flex-col">
+          <header class="shrink-0 pr-4">
+            <p class="text-sm text-white/50">Categoria</p>
+            <h1 class="text-2xl font-extrabold drop-shadow-light">
+              {{ $route.meta.title }}
+            </h1>
+          </header>
+
+          <div class="mt-5 min-h-0 flex-1 relative overflow-hidden">
+            <router-view v-slot="{ Component }">
+              <Transition name="catalog-fade-left">
+                <component
+                  :is="Component"
+                  :key="$route.name"
+                  :class="[
+                    'absolute top-0 left-0 w-full max-h-full flex flex-col items-stretch gap-6 overflow-hidden overflow-y-auto pr-4',
+                    theme.grayscale
+                      ? 'scrollbar-custom-grayscale'
+                      : 'scrollbar-custom',
+                  ]"
+                />
+              </Transition>
+            </router-view>
+          </div>
+        </div>
+
+        <div class="shrink-0 pt-4 pr-4 flex items-stretch gap-3">
           <button
             v-if="store.creation"
             v-tooltip="'Importar'"
             :class="[
-              'rounded-md p-4 transition-colors font-medium',
+              'shrink-0 rounded-md p-4 transition-colors font-medium',
               theme.grayscale
                 ? 'bg-white text-from hover:bg-neutral-300'
                 : 'bg-main text-mainText hover:bg-mainHover',
@@ -369,16 +379,13 @@ onMounted(() => {
           </button>
           <button
             v-if="!store.creation"
-            class="w-40 rounded-md p-4 transition-colors font-medium text-reject-letter bg-reject-background hover:bg-reject-backgroundHover"
+            class="flex-1 rounded-md p-4 transition-colors font-medium text-reject-letter bg-reject-background hover:bg-reject-backgroundHover"
             @click="store.tryCancel"
           >
             Cancelar
           </button>
           <button
-            :class="[
-              'w-40 rounded-md p-4 transition-all font-medium text-accept-letter bg-accept-background hover:bg-accept-backgroundHover disabled:hover:bg-accept-background disabled:cursor-not-allowed disabled:opacity-50',
-              { 'col-span-2': store.creation },
-            ]"
+            class="flex-1 rounded-md p-4 transition-all font-medium text-accept-letter bg-accept-background hover:bg-accept-backgroundHover disabled:hover:bg-accept-background disabled:cursor-not-allowed disabled:opacity-50"
             @click="store.save"
           >
             Salvar
@@ -387,7 +394,7 @@ onMounted(() => {
             v-if="store.creation"
             v-tooltip="'Exportar'"
             :class="[
-              'rounded-md p-4 transition-all font-medium',
+              'shrink-0 rounded-md p-4 transition-all font-medium',
               theme.grayscale
                 ? 'bg-white text-from hover:bg-neutral-300'
                 : 'bg-main text-mainText hover:bg-mainHover',
@@ -403,33 +410,10 @@ onMounted(() => {
       </div>
     </Transition>
 
-    <Transition name="fade-right">
-      <div
-        v-if="store.display"
-        class="absolute top-1/2 -translate-y-1/2 right-16 py-16 z-50 w-[28rem] h-full"
-      >
-        <div class="h-full relative">
-          <router-view v-slot="{ Component }">
-            <Transition name="fade-right">
-              <component
-                :is="Component"
-                :class="[
-                  'absolute top-1/2 -translate-y-1/2 left-0 w-full max-h-full flex flex-col items-stretch gap-6 overflow-hidden overflow-y-auto pr-4',
-                  theme.grayscale
-                    ? 'scrollbar-custom-grayscale'
-                    : 'scrollbar-custom',
-                ]"
-              />
-            </Transition>
-          </router-view>
-        </div>
-      </div>
-    </Transition>
-
     <Transition name="fade-left">
       <div
         v-if="store.display"
-        class="absolute top-1/2 -translate-y-1/2 left-16 py-16 z-50 w-96 flex flex-col items-start gap-6"
+        class="absolute top-1/2 -translate-y-1/2 left-16 z-50 w-12 flex flex-col items-center gap-4"
       >
         <template v-if="store.creation">
           <ButtonCamera title="Genética" to="Genetics" :icon="Genetics" />
@@ -469,7 +453,7 @@ onMounted(() => {
     <Transition name="fade-left">
       <div
         v-if="store.display"
-        class="absolute bottom-10 left-16 z-50 flex flex-col items-start gap-2"
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2"
       >
         <div class="w-full flex items-center gap-2">
           <KeyCap>A</KeyCap>

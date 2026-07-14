@@ -18,18 +18,19 @@ function createTooltip(text) {
   return el;
 }
 
-/** Posiciona o tooltip acima do alvo (cai para baixo se não couber). */
+/** Posiciona o tooltip à direita do alvo (cai para a esquerda se não couber). */
 function position(target, tooltip) {
   const t = target.getBoundingClientRect();
   const r = tooltip.getBoundingClientRect();
 
-  let left = t.left + t.width / 2 - r.width / 2;
-  let top = t.top - r.height - 8;
+  let left = t.right + 8;
+  let top = t.top + t.height / 2 - r.height / 2;
 
+  if (left + r.width > window.innerWidth - 2) left = t.left - r.width - 8;
   if (left < 2) left = 2;
-  if (left + r.width > window.innerWidth - 2)
-    left = window.innerWidth - r.width - 2;
-  if (top < 2) top = t.bottom + 2;
+  if (top < 2) top = 2;
+  if (top + r.height > window.innerHeight - 2)
+    top = window.innerHeight - r.height - 2;
 
   tooltip.style.left = `${left}px`;
   tooltip.style.top = `${top}px`;

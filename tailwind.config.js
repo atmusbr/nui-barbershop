@@ -42,7 +42,7 @@ export default {
       backgroundImage: {
         // Gradiente horizontal com janela transparente no meio (cartão de fundo).
         default:
-          "linear-gradient(to right, rgb(var(--from) / var(--tw-bg-opacity, 0.7)), transparent 20%, transparent 60%, rgb(var(--to) / var(--tw-bg-opacity, 0.9)))",
+          "linear-gradient(to right, rgb(var(--from) / var(--tw-bg-opacity, 0.9)), rgb(var(--to) / 0) 60%)",
         // Gradiente diagonal cheio (overlay dos diálogos).
         "default-full":
           "linear-gradient(to bottom right, rgb(var(--from) / var(--tw-bg-opacity, 0.9)), rgb(var(--to) / var(--tw-bg-opacity, 0.9)))",
